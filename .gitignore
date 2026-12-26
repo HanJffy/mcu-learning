@@ -1,0 +1,20 @@
+# 安装包和工具（保留在本地，不上传）
+预热阶段/工具/
+*.exe
+*.zip
+*.pdf
+*.pack
+*.IntLib
+*.sys
+*.log
+
+# Keil 编译输出
+Objects/
+Listings/
+RTE/
+*.o
+*.hex
+*.bin
+*.map
+*.bak
+*.uvoptx
