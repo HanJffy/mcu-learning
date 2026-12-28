@@ -8,7 +8,7 @@ void delay_us(u16 ten_us){
 }
 void main(){
 	u8 i = 0;
-	LED_POPT=~0X00;
+	LED_POPT=0XFE;
 	delay_us(50000);
 	while(1){
 		for(i=0;i<7;i++)
