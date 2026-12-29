@@ -1,27 +1,37 @@
 #include "reg52.h"
-#define LED_POPT P2
 typedef unsigned char u8;
 typedef unsigned int u16;
-sbit BEEP = P2^5;
-void delay_us(u16 ten_us)
-{
+typedef unsigned long u32;
+ 
+void delay_us(u16 ten_us){
 	while(ten_us--);
+
+
 }
-void main()
-{
-	u16 i = 2000;
-	while(1)
-	{
-		while(i--)
-		{
-			BEEP = !BEEP; //产生一定频率的脉冲信号
-			delay_us(100);
-		}
-		i=0;
-		BEEP = 0;
-	
+
+void delay_ms(u16 ms){
+	u16 i,j;
+	for(i=ms;i>0;i--){
+		for(j=110;j>0;j--);
 	
 	}
-	
+}
 
+sbit beep = P2^5;
+
+
+//封装函数   time:响的时间(ms)    fre_time:半周期/10 = 50000/频率 (us)
+void delay_deep(u16 time,u16 fre_time){
+	u32 cycles;
+	cycles = (u32)time*100/fre_time;
+	while(cycles--){
+		beep= ~beep;
+		delay_us(fre_time);	
+	}
+	beep = 0;
+}
+
+
+void main(){	
+	delay_beep(2000,50)
 }
